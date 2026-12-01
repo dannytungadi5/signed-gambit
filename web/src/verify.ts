@@ -35,8 +35,15 @@ function replay(packed: number[]): { chess: Chess; san: string[]; badPly: number
   return { chess: c, san, badPly: null };
 }
 
+const DEPLOY_BLOCK = 0xa95515n;
 async function loadHall(): Promise<void> {
-  const logs = await publicClient.getLogs({ address: CONTRACT, event: gameClosedEvent, fromBlock: 0n });
+  // eth_getLogs ranges are capped at 10k blocks: walk from the deploy block.
+  const latest = await publicClient.getBlockNumber();
+  const logs = [];
+  for (let from = DEPLOY_BLOCK; from <= latest; from += 10000n) {
+    const to = from + 9999n > latest ? latest : from + 9999n;
+    logs.push(...await publicClient.getLogs({ address: CONTRACT, event: gameClosedEvent, fromBlock: from, toBlock: to }));
+  }
   for (const l of logs) {
     const a = l.args as any;
     const id = a.gameId as string;
