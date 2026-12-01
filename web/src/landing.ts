@@ -35,62 +35,62 @@ export async function landingView(root: HTMLElement) {
   <section class="hero">
     <div>
       <div class="eyebrow">Build Before Q-Day · Quantum Pass</div>
-      <h1>Other entries prove a signature. Signed Gambit lets you <em>try to break one</em>, live.</h1>
-      <p class="lead">Every chess game is chained move by move with keccak256 and sealed on QoreChain testnet by a <b>hybrid-signed</b> transaction (secp256k1 + ML-DSA-87). Replay it. Edit one move. Forge one with a stolen classical key. Watch the chain say no.</p>
+      <h1>One signed game. <em>No forged claim.</em></h1>
+      <p class="lead">Every chess game is hash-chained move by move and sealed on QoreChain testnet by a <b>hybrid-signed</b> transaction (secp256k1 + ML-DSA-87). Other entries prove a signature. This one lets you try to break it, live.</p>
       <div class="cta"><a class="btn" href="#/play">Play the bot</a><a class="btn danger" href="#/verify">Try to break a game</a><a class="btn sec" href="#/qday">Q-Day sim</a></div>
     </div>
     <div class="hboard"><div id="hb" class="board"></div>
-      <div class="scoresheet" id="ss"><div class="mut" style="margin-bottom:4px">scoresheet · a real sealed game, replayed from the contract</div><div id="lines"></div><div class="stamp" id="st1">SEALED</div><div class="stamp v" id="st2">VERIFIED</div></div></div>
+      <div class="scoresheet" id="ss"><div class="mut" style="margin-bottom:6px">sealed game · replayed from the contract</div><div id="lines"></div><div class="stamp" id="st1">SEALED</div><div class="stamp v" id="st2" style="right:130px">VERIFIED</div></div></div>
   </section>
+  <div class="ticker"><div id="tk"></div></div>
 
   <section class="sec-l" id="how">
-    <div class="eyebrow">How it works</div><h2>A scoresheet the umpire cannot lose, and a forger cannot rewrite.</h2>
-    <div class="steps3">
-      <div class="card reveal"><div class="num">01</div>${I.pawn}<h3>Play</h3><p>You play white against a small minimax bot. chess.js checks every move. Each ply extends a hash chain: <code>keccak256(prev ‖ move ‖ ply)</code>.</p></div>
-      <div class="card reveal"><div class="num">02</div>${I.stamp}<h3>Seal</h3><p><code>openGame</code> and <code>closeGame</code> go to the contract, which recomputes the chain on chain. A hybrid-signed anchor transaction carries <code>SG1:&lt;gameId&gt;:&lt;head&gt;</code> in its memo.</p></div>
-      <div class="card reveal"><div class="num">03</div>${I.shield}<h3>Verify</h3><p>Anyone replays the game in the browser, recomputes the chain, and checks the contract state, the anchor memo and the ML-DSA-87 signature. Nothing is taken on trust.</p></div>
+    <div class="eyebrow">How it works</div><h2 style="margin-top:14px;max-width:760px">A scoresheet nobody can lose, and nobody can rewrite.</h2>
+    <div class="rail">
+      <div class="rs reveal"><span class="num">01</span>${I.pawn}<h3>Play</h3><p>You play white against a small minimax bot. chess.js checks every move, and each ply extends a chain: <code>keccak256(prev ‖ move ‖ ply)</code>.</p></div>
+      <div class="rs reveal"><span class="num">02</span>${I.stamp}<h3>Seal</h3><p>The contract recomputes the chain on chain. A hybrid-signed anchor transaction carries <code>SG1:&lt;gameId&gt;:&lt;head&gt;</code> in its memo.</p></div>
+      <div class="rs reveal"><span class="num">03</span>${I.shield}<h3>Verify</h3><p>Anyone replays the game in the browser and checks the chain, the contract, the memo and the ML-DSA-87 signature. Nothing is taken on trust.</p></div>
     </div>
   </section>
 
-  <section class="sec-l" id="tamper">
+  <section class="band lil" id="tamper"><div class="sec-l">
     <div class="twocol">
-      <div><div class="eyebrow">Tamper Test</div><h2>Change one move. The chain breaks from there on.</h2>
-        <p>These are the first 8 plies of a game really sealed on testnet. Click any ply to swap its move for another legal one. Every hash after it is recomputed in your browser with the same keccak chain the contract uses.</p>
-        ${I.chain}
-        <p class="mut">Local simulation, nothing is sent anywhere. The full version (with contract and anchor checks) lives on the Verify page.</p>
-        <p><a class="btn danger" href="#/verify/${WIN}">Open the full Tamper Test</a></p></div>
-      <div><div class="tchain" id="tc"></div><p id="tmsg" class="mono mut" style="margin-top:12px">click a ply</p><button class="sec" id="treset" style="margin-top:6px">Reset</button></div>
+      <div><div class="eyebrow">Tamper Test</div><h2 style="margin-top:14px">Change one move. Everything after it breaks.</h2>
+        <p>The first 8 plies of a game really sealed on testnet. Tap a ply and its move is swapped for another legal one. Every hash after it is recomputed in your browser with the same keccak chain the contract uses.</p>
+        <p style="font-size:14px">Local simulation, nothing is sent. The full version, with contract and anchor checks, is on the Verify page.</p>
+        <p><a class="btn" href="#/verify/${WIN}" style="background:var(--ink);color:var(--fg)">Open the full Tamper Test</a></p></div>
+      <div><div class="tchain" id="tc"></div><p id="tmsg" class="mono" style="margin-top:14px;color:#241a4d">tap a ply</p><button class="sec" id="treset" style="margin-top:4px;background:rgba(6,21,15,.12);color:var(--ink)">Reset</button></div>
     </div>
-  </section>
+  </div></section>
 
   <section class="sec-l" id="qday">
-    <div class="eyebrow">Q-Day simulation</div><h2>A quantum computer steals the classical key. Now what?</h2>
     <div class="twocol">
-      <div><p>On most chains that is the end: the attacker signs any move as you. On QoreChain, an account with a registered ML-DSA-87 key must attach the hybrid signature. Classical alone is refused.</p>
+      <div><div class="eyebrow">Q-Day simulation</div><h2 style="margin-top:14px">A quantum computer steals the classical key. Now what?</h2>
+        <p>On most chains that is the end: the attacker signs any move as you. On QoreChain, an account with a registered ML-DSA-87 key must attach the hybrid signature. Classical alone is refused.</p>
         <p>The Q-Day page gives you a real testnet account whose classical key is public on purpose. Forge a move from your browser and broadcast it to the live chain.</p>
-        <p><a class="btn danger" href="#/qday">Run it live</a> <button class="sec" id="replay">Replay the captured rejection</button></p></div>
-      <div><svg class="lock ico" id="lock" viewBox="0 0 54 54"><rect x="12" y="24" width="30" height="22" rx="4"/><path d="M18 24v-6a9 9 0 0118 0v6"/><path d="M27 33v5" class="acc"/></svg>
-        <div class="qerr" id="qerr"><span class="k">$ broadcast classical-only tx</span><br><span class="mut" style="color:#a99f8c">press replay to show the real chain response</span></div></div>
+        <p class="cta" style="margin-top:8px"><a class="btn" href="#/qday">Run it live</a> <button class="sec" id="replay">Replay the captured rejection</button></p></div>
+      <div><svg class="lock ico" id="lock" viewBox="0 0 54 54"><rect x="12" y="24" width="30" height="22" rx="8"/><path d="M18 24v-6a9 9 0 0118 0v6"/><path d="M27 33v5" class="acc"/></svg>
+        <div class="qerr" id="qerr"><span class="k">$ broadcast classical-only tx</span><br><span style="color:#6f8f82">press replay to show the real chain response</span></div></div>
     </div>
   </section>
 
-  <section class="sec-l" id="hall">
-    <div class="eyebrow">Hall of Sealed Games</div><h2>Read live from the contract.</h2>
-    <p>Contract <code>${CONTRACT}</code> on qorechain-diana (EVM 9800). Every closed game, its result and ply count, one click from a full verification. Each can be downloaded as a proof card with a QR to its Verify page.</p>
+  <section class="band dark" id="hall"><div class="sec-l">
+    <div class="eyebrow">Hall of Sealed Games</div><h2 style="margin-top:14px">Read live from the contract.</h2>
+    <p style="max-width:720px;color:#b9d0c5">Contract <code>${CONTRACT}</code> on qorechain-diana (EVM 9800). Every closed game, its result and ply count, one tap from a full verification. Each can be saved as a proof card with a QR to its Verify page.</p>
     <div class="grid3" id="hg"></div>
-    <p style="margin-top:18px"><a class="btn sec" href="#/verify">Open the Hall</a></p>
-  </section>
+    <p style="margin-top:22px"><a class="btn sec" href="#/verify">Open the Hall</a></p>
+  </div></section>
 
-  <section class="sec-l" id="honest">
-    <div class="eyebrow">Honest scope</div><h2>What is, and is not, post-quantum here.</h2>
-    <div class="card"><ul class="honest" style="margin:0;padding-left:20px">
-      <li>EVM transactions are classically signed and admitted by a window opened with a hybrid-signed message. So per-move hybrid signing does not exist on the EVM lane. The hybrid signature protects the <b>anchor</b>, not every move.</li>
-      <li>Sealing runs from the repo CLI (<code>pnpm seal</code>), not from the browser. The Play page shows a preview chain.</li>
-      <li>The bot is a depth-2 material-only minimax. The 24-ply "Draw" example is a bot game cut at a move cap.</li>
+  <section class="band hot" id="honest" style="margin-top:0"><div class="sec-l">
+    <div class="eyebrow">Honest scope</div><h2 style="margin-top:14px">What is, and is not, post-quantum here.</h2>
+    <ul class="honest" style="margin:0;padding-left:20px;max-width:820px;font-size:17px">
+      <li>EVM transactions are classically signed and admitted by a window opened with a hybrid-signed message. Per-move hybrid signing does not exist on the EVM lane. The hybrid signature protects the <b>anchor</b>, not every move.</li>
+      <li>Sealing runs from the repo CLI (<code>pnpm seal</code>), not the browser. The Play page shows a preview chain.</li>
+      <li>The bot is a depth-2 material-only minimax. The 24-ply Draw example is a bot game cut at a move cap.</li>
       <li>Testnet only. The Q-Day account holds almost nothing and its key is public.</li>
-    </ul></div>
-  </section>
-  <section class="sec-l" style="padding-bottom:0;text-align:center"><div class="cta" style="justify-content:center"><a class="btn" href="#/play">Play</a><a class="btn danger" href="#/verify">Verify</a><a class="btn sec" href="https://github.com/dannytungadi5/signed-gambit" target="_blank">Source (MIT)</a></div></section>`;
+    </ul>
+    <div class="cta"><a class="btn" href="#/play">Play</a><a class="btn" href="#/verify" style="background:var(--lil);color:var(--ink)">Verify</a><a class="btn sec" href="https://github.com/dannytungadi5/signed-gambit" target="_blank">Source (MIT)</a></div>
+  </div></section>`;
 
   // reveal / icon draw on scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.25 });
@@ -101,6 +101,7 @@ export async function landingView(root: HTMLElement) {
   const N = 8;
   const ch = chainOf(rec.gameId, rec.player, rec.packed);
 
+  const tk=root.querySelector<HTMLElement>("#tk")!; const tkh=ch.slice(0,20).map((h)=>`<span>${short(h,12)}</span>`).join(""); tk.innerHTML=tkh+tkh;
   // hero loop
   const hb = root.querySelector<HTMLElement>("#hb")!, lines = root.querySelector<HTMLElement>("#lines")!;
   const st1 = root.querySelector<HTMLElement>("#st1")!, st2 = root.querySelector<HTMLElement>("#st2")!;
@@ -155,5 +156,5 @@ export async function landingView(root: HTMLElement) {
 
   // hall cards
   const idx: { gameId: string; result: string; plies: number }[] = await (await fetch(base() + "index.json")).json().catch(() => []);
-  root.querySelector<HTMLElement>("#hg")!.innerHTML = idx.map((g) => `<a class="card" style="text-decoration:none;color:inherit;display:block" href="#/verify/${g.gameId}"><span class="pill">${g.result}</span><h3 style="margin-top:8px">${g.plies} plies</h3><div class="mono mut">${short(g.gameId, 8)}</div><p style="margin:8px 0 0;font-weight:700;color:var(--acc)">Verify →</p></a>`).join("");
+  root.querySelector<HTMLElement>("#hg")!.innerHTML = idx.map((g) => `<a class="hcard" href="#/verify/${g.gameId}"><span class="pill">${g.result}</span><h3>${g.plies} plies</h3><div class="mono mut">${short(g.gameId, 8)}</div><p style="margin:12px 0 0;font-weight:700;color:var(--acc)">Verify →</p></a>`).join("");
 }

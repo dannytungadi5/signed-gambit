@@ -111,17 +111,17 @@ async function proofCard(rec: Rec): Promise<void> {
   const cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const x = cv.getContext("2d")!;
-  x.fillStyle = "#F3EBDD"; x.fillRect(0, 0, W, H);
-  x.strokeStyle = "#D9CDB4"; x.lineWidth = 2; x.strokeRect(8, 8, W - 16, H - 16);
-  x.fillStyle = "#1B1712"; x.font = "700 40px system-ui, sans-serif";
+  x.fillStyle = "#0D2F26"; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#1c4a3c"; x.lineWidth = 2; x.strokeRect(8, 8, W - 16, H - 16);
+  x.fillStyle = "#E8F1EA"; x.font = "700 40px system-ui, sans-serif";
   x.fillText("♞ Signed Gambit", 40, 70);
-  x.font = "500 20px system-ui"; x.fillStyle = "#E2431F";
+  x.font = "500 20px system-ui"; x.fillStyle = "#FF6B2C";
   x.fillText("Sealed game · verified on QoreChain testnet", 40, 100);
   // board
   const g = replay(rec.packed).chess;
   const B = 360, S = B / 8, bx = 40, by = 130;
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-    x.fillStyle = (f + r) % 2 === 0 ? "#7BA087" : "#F0E6CC";
+    x.fillStyle = (f + r) % 2 === 0 ? "#3C8A70" : "#DCEBE0";
     x.fillRect(bx + f * S, by + r * S, S, S);
     const sq = String.fromCharCode(97 + f) + (8 - r);
     const p = g.get(sq as any);
@@ -138,12 +138,12 @@ async function proofCard(rec: Rec): Promise<void> {
   x.textAlign = "left"; x.textBaseline = "alphabetic";
   // right column
   const rx = 440;
-  x.fillStyle = rec.result === "Win" ? "#1F6B4A" : rec.result === "Loss" ? "#D63A14" : "#1B1712";
+  x.fillStyle = rec.result === "Win" ? "#6FE3A5" : rec.result === "Loss" ? "#FF6B2C" : "#E8F1EA";
   x.font = "700 54px system-ui"; x.fillText(rec.result, rx, 190);
-  x.fillStyle = "#1B1712"; x.font = "500 22px system-ui";
+  x.fillStyle = "#E8F1EA"; x.font = "500 22px system-ui";
   const when = rec.sealedAt ? new Date(rec.sealedAt) : new Date((rec.closedAt ?? 0) * 1000);
   x.fillText(`${rec.plies} plies · sealed ${when.toISOString().replace("T", " ").slice(0, 16)} UTC`, rx, 225);
-  x.font = "16px ui-monospace, monospace"; x.fillStyle = "#6F6556";
+  x.font = "16px ui-monospace, monospace"; x.fillStyle = "#8FB0A2";
   x.fillText(`head     ${short(rec.head, 10)}`, rx, 280);
   x.fillText(`gameId   ${short(rec.gameId, 10)}`, rx, 305);
   x.fillText(`contract ${short(CONTRACT, 8)}`, rx, 330);
@@ -151,12 +151,12 @@ async function proofCard(rec: Rec): Promise<void> {
   // QR
   const url = `${location.origin}${location.pathname}#/verify/${rec.gameId}`;
   const qc = document.createElement("canvas");
-  await QRCode.toCanvas(qc, url, { width: 190, margin: 1, color: { dark: "#1B1712", light: "#F3EBDD" } });
+  await QRCode.toCanvas(qc, url, { width: 190, margin: 1, color: { dark: "#06150F", light: "#E8F1EA" } });
   x.drawImage(qc, 960, 150);
-  x.font = "14px system-ui"; x.fillStyle = "#6F6556"; x.fillText("scan to verify", 995, 365);
-  x.font = "500 20px system-ui"; x.fillStyle = "#6F6556";
+  x.font = "14px system-ui"; x.fillStyle = "#8FB0A2"; x.fillText("scan to verify", 995, 365);
+  x.font = "500 20px system-ui"; x.fillStyle = "#8FB0A2";
   x.fillText("Hybrid-signed on QoreChain testnet · ML-DSA-87 (FIPS 204)", 40, 580);
-  x.fillStyle = "#E2431F"; x.font = "15px ui-monospace, monospace"; x.fillText(`${location.host}${location.pathname}#/verify/${short(rec.gameId, 8)}`, 40, 608);
+  x.fillStyle = "#FF6B2C"; x.font = "15px ui-monospace, monospace"; x.fillText(`${location.host}${location.pathname}#/verify/${short(rec.gameId, 8)}`, 40, 608);
   cv.toBlob((b) => {
     if (!b) return;
     const url2 = URL.createObjectURL(b);
