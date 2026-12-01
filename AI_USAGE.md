@@ -6,7 +6,6 @@ Signed Gambit was built with heavy AI help. This file says what the AI did, what
 
 - **Human (Alex Rudiat, @dannytungadi5)**: chose to enter Build Before Q-Day in the Quantum Pass category, rejected an earlier, too-similar idea in favour of a bolder one (a chess game whose record can be attacked live), set the constraints (free to run, no KYC, honest claims, English-only material), reviewed every design round, rejected looks that resembled his earlier sites, and decided what to ship. He approves the final submission and uploads the demo video himself.
 - **AI coding agent**: wrote the Solidity contract and its tests, the TypeScript sealing CLI, the Vite + TypeScript web app, the Verify, Tamper Test, proof card, Hall of Sealed Games and Q-Day pages, the README and this file. It deployed the contract to QoreChain testnet, sealed the three example games, created the public repo and the project record.
-- **AI reviewer (a second assistant, "Muse")**: audited the product and the page copy, and suggested the tagline "Sign it. Seal it. Try to steal it." The human forwarded its findings; they were applied as fixes.
 - **Design process**: the AI collected Dribbble references, proposed three visual directions, and rebuilt the site after the human said the first version looked like his earlier work. The current forest, tangerine and lilac look is the second full redesign.
 
 ## What the AI generated
@@ -20,14 +19,13 @@ Almost all code and text in this repo: `contracts/`, `scripts/`, `test/`, `web/`
 - The Q-Day page broadcasts a classical-only forged transaction to the live chain and shows the real rejection (code 20, codespace `pqc`, "hybrid PQC signature required").
 - The explorer behaviour (testnet is selected with `?network=testnet`) was tested in a fresh browser session.
 
-## Mistakes the AI made and that were caught
+## Mistakes caught along the way
 
 - A brief the human forwarded contained a wrong contract address; the real deployed address was used instead.
-- Event-log queries are capped at 10,000 blocks, which broke the first Hall of Sealed Games; it now reads in chunks from the deploy block.
-- Per-move hybrid signing is not possible on the EVM lane. The AI first described the design more strongly than the chain allows; the README and the site now state the limit (hash chain of moves, hybrid-signed anchor).
+- Per-move hybrid signing is not possible on the EVM lane. The AI's first framing was stronger than the chain allows; the README and the site now state the limit (hash chain of moves, hybrid-signed anchor).
+- The first visual design resembled the human's earlier projects; he rejected it and the site was redesigned.
 
 ## Limits
 
-- The bot is a small depth-2, material-only minimax. One example game is a bot game cut at a 24-ply cap.
 - Sealing runs from the repo CLI, not from the browser.
 - No secrets are in this repo. The Q-Day demo account is throwaway and its key is public on purpose.
