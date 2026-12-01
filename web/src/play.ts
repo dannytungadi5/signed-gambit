@@ -9,7 +9,7 @@ function toast(msg: string) {
   if (!t) {
     t = document.createElement("div");
     t.id = "sg-toast";
-    t.style.cssText = "position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#ff5c6c;color:#fff;padding:8px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;z-index:50;pointer-events:none";
+    t.style.cssText = "position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#D63A14;color:#fff;padding:8px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;z-index:50;pointer-events:none";
     document.body.appendChild(t);
   }
   t.textContent = msg;
