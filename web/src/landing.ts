@@ -1,6 +1,6 @@
 import { Chess } from "chess.js";
 import type { Hex } from "viem";
-import { CONTRACT, PIECES, chainOf, short, unpackMove, packMove } from "./core";
+import { CONTRACT, PIECES, chainOf, short, unpackMove, packMove, publicClient, gamesAbi } from "./core";
 
 const base = () => new URL("./games/", location.href).toString();
 const WIN = "0x02a6cada48e4132efa013a68b2445f133dc6713aaba11727f4004485d55616cb";
@@ -156,6 +156,11 @@ export async function landingView(root: HTMLElement) {
   };
 
   // hall cards
-  const idx: { gameId: string; result: string; plies: number }[] = await (await fetch(base() + "index.json")).json().catch(() => []);
-  root.querySelector<HTMLElement>("#hg")!.innerHTML = idx.map((g) => `<a class="hcard" href="#/verify/${g.gameId}"><span class="pill">${g.result}</span><h3>${g.plies} plies</h3><div class="mono mut">${short(g.gameId, 8)}</div><p style="margin:12px 0 0;font-weight:700;color:var(--acc)">Verify →</p></a>`).join("");
+  const idx: { gameId: string; result: string; plies: number; closedAt?: number }[] = await (await fetch(base() + "index.json")).json().catch(() => []);
+  await Promise.all(idx.map(async (g) => {
+    try { const r = await publicClient.readContract({ address: CONTRACT, abi: gamesAbi, functionName: "games", args: [g.gameId as Hex] }) as any[]; g.closedAt = Number(r[2]); } catch { /* time stays blank */ }
+  }));
+  idx.sort((a, b) => (b.closedAt ?? 0) - (a.closedAt ?? 0));
+  const utc = (t?: number) => (t ? new Date(t * 1000).toISOString().slice(0, 19).replace("T", " ") + " UTC" : "");
+  root.querySelector<HTMLElement>("#hg")!.innerHTML = idx.map((g) => `<a class="hcard" href="#/verify/${g.gameId}"><span class="pill">${g.result}</span><h3>${g.plies} plies</h3><div class="mono mut">${short(g.gameId, 8)}</div><div class="mut" style="font:12px 'DM Mono',monospace;margin-top:6px">sealed ${utc(g.closedAt)}</div><p style="margin:12px 0 0;font-weight:700;color:var(--acc)">Verify →</p></a>`).join("");
 }

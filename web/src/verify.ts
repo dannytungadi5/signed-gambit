@@ -88,7 +88,7 @@ async function buildSteps(rec: Rec, packed: number[], headNote?: string): Promis
     try {
       const tx = await (await fetch(`${REST}/cosmos/tx/v1beta1/txs/${rec.anchorTx}`)).json();
       const memo: string = tx.tx?.body?.memo ?? "";
-      steps.push({ ok: tx.tx_response?.code === 0 && memo === `SG1:${rec.gameId}:${head}`, title: "Anchor transaction memo matches", detail: `<a href="${explorerTx(rec.anchorTx)}" target="_blank">${short(rec.anchorTx, 8)}</a> · block ${tx.tx_response?.height} · code ${tx.tx_response?.code} · memo ${short(memo, 14)}${memo === `SG1:${rec.gameId}:${head}` ? "" : " ✘ memo carries a different head"}` });
+      steps.push({ ok: tx.tx_response?.code === 0 && memo === `SG1:${rec.gameId}:${head}`, title: "Anchor transaction memo matches", detail: `<a href="${explorerTx(rec.anchorTx)}" target="_blank">${short(rec.anchorTx, 8)}</a> · block ${tx.tx_response?.height} (${String(tx.tx_response?.timestamp ?? "").slice(0, 19).replace("T", " ")} UTC) · code ${tx.tx_response?.code} · memo ${short(memo, 14)}${memo === `SG1:${rec.gameId}:${head}` ? "" : " ✘ memo carries a different head"}` });
       const ext = (tx.tx?.body?.extension_options ?? []).find((e: any) => e["@type"]?.includes("PQCHybridSignature"));
       steps.push({ ok: !!ext && tx.tx_response?.code === 0, title: "Hybrid signature on the anchor", detail: ext ? `ML-DSA-87 signature (${Math.floor((ext.pqc_signature.length * 3) / 4)} bytes, algorithm ${ext.algorithm_id}) rides next to the secp256k1 one. The chain refuses the transaction unless both verify, and it was included with code 0.` : "no PQC extension found ✘" });
     } catch (e: any) { steps.push({ ok: false, title: "Anchor fetch failed", detail: String(e?.message ?? e) }); }
