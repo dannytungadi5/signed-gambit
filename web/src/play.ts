@@ -15,8 +15,10 @@ function toast(msg: string) {
   t.textContent = msg;
   t.style.opacity = "1";
   clearTimeout((t as any)._h);
-  (t as any)._h = setTimeout(() => (t!.style.opacity = "0"), 1400);
+  (t as any)._h = setTimeout(() => (t!.style.opacity = "0"), 2200);
 }
+
+window.addEventListener("hashchange", () => { const t = document.getElementById("sg-toast"); if (t) { clearTimeout((t as any)._h); t.remove(); } });
 
 export function playView(root: HTMLElement) {
   const chess = new Chess();
@@ -53,6 +55,12 @@ export function playView(root: HTMLElement) {
       d.className = `sq ${(f + r) % 2 === 0 ? "d" : "l"}${sel === name ? " sel" : ""}${last && (last[0] === name || last[1] === name) ? " last" : ""}${targets.includes(name) ? " hint" : ""}`;
       if (p) d.innerHTML = `<span class="${p.color}">${PIECES[p.color + p.type]}</span>`;
       d.onclick = () => click(name);
+      if (p && p.color === "w" && !busy && !chess.isGameOver()) {
+        d.draggable = true;
+        d.ondragstart = (e) => { sel = name; e.dataTransfer?.setData("text/plain", name); if (e.dataTransfer) e.dataTransfer.effectAllowed = "move"; };
+      }
+      d.ondragover = (e) => { if (sel) e.preventDefault(); };
+      d.ondrop = (e) => { e.preventDefault(); const from = e.dataTransfer?.getData("text/plain") as Square; if (from) { sel = from; click(name); } };
       b.appendChild(d);
     }
     const ch = chainOf(gameId, PREVIEW_PLAYER, packed);

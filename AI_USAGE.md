@@ -4,7 +4,7 @@ Signed Gambit was built with heavy AI help. This file says what the AI did, what
 
 ## Workflow
 
-- **Human (Alex Rudiat, @dannytungadi5)**: chose to enter Build Before Q-Day in the Quantum Pass category, rejected an earlier, too-similar idea in favour of a bolder one (a chess game whose record can be attacked live), set the constraints (free to run, no KYC, honest claims, English-only material), reviewed every design round, rejected looks that resembled his earlier sites, and decided what to ship. He approves the final submission and uploads the demo video himself.
+- **Human (Alex Rudiat, @dannytungadi5)**: chose to enter Build Before Q-Day in the Quantum Pass category, rejected an earlier, too-similar idea in favour of a bolder one (a chess game whose record can be attacked live), set the constraints (free to run, no KYC, honest claims, English-only material), reviewed every design round, rejected looks that resembled his earlier sites, and decided what to ship. The final submission is his call, and he uploads the demo video himself.
 - **AI coding agent**: wrote the Solidity contract and its tests, the TypeScript sealing CLI, the Vite + TypeScript web app, the Verify, Tamper Test, proof card, Hall of Sealed Games and Q-Day pages, the README and this file. It deployed the contract to QoreChain testnet, sealed the three example games, created the public repo and the project record.
 - **Design process**: the AI collected Dribbble references, proposed three visual directions, and rebuilt the site after the human said the first version looked like his earlier work. The current forest, tangerine and lilac look is the second full redesign.
 

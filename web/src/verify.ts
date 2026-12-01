@@ -88,7 +88,7 @@ async function buildSteps(rec: Rec, packed: number[], headNote?: string): Promis
     try {
       const tx = await (await fetch(`${REST}/cosmos/tx/v1beta1/txs/${rec.anchorTx}`)).json();
       const memo: string = tx.tx?.body?.memo ?? "";
-      steps.push({ ok: tx.tx_response?.code === 0 && memo === `SG1:${rec.gameId}:${head}`, title: "Anchor transaction memo matches", detail: `<a href="${explorerTx(rec.anchorTx)}" target="_blank">${short(rec.anchorTx, 8)}</a> <span class="mut">(explorer: pick Testnet in its toggle)</span> · block ${tx.tx_response?.height} · code ${tx.tx_response?.code} · memo ${short(memo, 14)}${memo === `SG1:${rec.gameId}:${head}` ? "" : " ✘ memo carries a different head"}` });
+      steps.push({ ok: tx.tx_response?.code === 0 && memo === `SG1:${rec.gameId}:${head}`, title: "Anchor transaction memo matches", detail: `<a href="${explorerTx(rec.anchorTx)}" target="_blank">${short(rec.anchorTx, 8)}</a> · block ${tx.tx_response?.height} · code ${tx.tx_response?.code} · memo ${short(memo, 14)}${memo === `SG1:${rec.gameId}:${head}` ? "" : " ✘ memo carries a different head"}` });
       const ext = (tx.tx?.body?.extension_options ?? []).find((e: any) => e["@type"]?.includes("PQCHybridSignature"));
       steps.push({ ok: !!ext && tx.tx_response?.code === 0, title: "Hybrid signature on the anchor", detail: ext ? `ML-DSA-87 signature (${Math.floor((ext.pqc_signature.length * 3) / 4)} bytes, algorithm ${ext.algorithm_id}) rides next to the secp256k1 one. The chain refuses the transaction unless both verify, and it was included with code 0.` : "no PQC extension found ✘" });
     } catch (e: any) { steps.push({ ok: false, title: "Anchor fetch failed", detail: String(e?.message ?? e) }); }
@@ -190,7 +190,7 @@ export async function verifyView(root: HTMLElement, arg?: string) {
   if (hall.size) {
     const total = await publicClient.readContract({ address: CONTRACT, abi: gamesAbi, functionName: "totalClosed" }).catch(() => null);
     hallBox.innerHTML = `<p class="mut" style="margin-top:0">${total ?? hall.size} game(s) closed on <code>${short(CONTRACT, 6)}</code>, read live from contract events:</p>` +
-      [...hall.values()].map((h) => `<div class="step"><div style="flex:1"><span class="pill">${h.result}</span> ${h.plies} plies · ${new Date((h.closedAt ?? 0) * 1000).toISOString().slice(0, 10)} · <span class="mono">${short(h.gameId, 6)}</span></div><button class="sec" data-v="${h.gameId}">Verify</button></div>`).join("");
+      [...hall.values()].sort((a, b) => (b.closedAt ?? 0) - (a.closedAt ?? 0)).map((h) => `<div class="step"><div style="flex:1"><span class="pill">${h.result}</span> ${h.plies} plies · ${new Date((h.closedAt ?? 0) * 1000).toISOString().slice(0, 10)} · <span class="mono">${short(h.gameId, 6)}</span></div><button class="sec" data-v="${h.gameId}">Verify</button></div>`).join("");
     hallBox.querySelectorAll("button[data-v]").forEach((b) => (b as HTMLButtonElement).onclick = () => { sel.value = (b as HTMLElement).dataset.v!; run(); });
   } else if (!hallBox.textContent!.includes("failed")) hallBox.textContent = "no closed games on the contract yet";
   const run = () => runVerify(out, sel.value);
@@ -213,7 +213,7 @@ async function runVerify(out: HTMLElement, id: string) {
     <div class="card"><div id="steps">${steps.map((s) => `<div class="step"><div class="i ${s.ok === null ? "mut" : s.ok ? "ok" : "bad"}">${s.ok === null ? "–" : s.ok ? "✔" : "✘"}</div><div><b>${s.title}</b><div class="mut mono">${s.detail}</div></div></div>`).join("")}</div></div>
     <div class="card" style="margin-top:14px"><h3 class="${all ? "ok" : "bad"}">${all ? (tamper ? "…wait, it still verifies? (bug — report it)" : "✔ Verified: this exact game, in this exact order, was sealed by a hybrid-signed transaction.") : tamper ? "✘ The edit broke the proof — exactly as designed" : "✘ Verification failed"}</h3>
       <p class="mut mono">gameId ${rec.gameId}</p>
-      <p>${tamper ? `<button id="reset">Reset to the sealed game</button>` : `<button id="tamper" class="danger">Tamper with this game</button>`} <button id="card" class="sec">Download proof card</button></p></div>
+      <p>${tamper ? `<button id="reset">Reset to the sealed game</button>` : `<button id="tamper" class="danger">Tamper with this game</button>`} <button id="card" class="sec"${tamper ? " disabled title=\"Not available for a tampered view\"" : ""}>Download proof card</button></p></div>
     <div id="tamperui"></div><div id="cardpreview" style="margin-top:14px"></div>`;
     out.querySelector<HTMLButtonElement>("#card")!.onclick = () => proofCard(rec);
     const reset = out.querySelector<HTMLButtonElement>("#reset");
