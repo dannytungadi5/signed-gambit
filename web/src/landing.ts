@@ -40,7 +40,7 @@ export async function landingView(root: HTMLElement) {
       <div class="cta"><a class="btn" href="#/play">Play the bot</a><a class="btn danger" href="#/verify">Try to break a game</a><a class="btn sec" href="#/qday">Q-Day sim</a></div>
     </div>
     <div class="hboard"><div id="hb" class="board"></div>
-      <div class="scoresheet" id="ss"><div class="mut" style="margin-bottom:6px">sealed game · replayed from the contract</div><div id="lines"></div><div class="stamp" id="st1">SEALED</div><div class="stamp v" id="st2" style="right:130px">VERIFIED</div></div></div>
+      <div class="scoresheet" id="ss"><div class="mut" style="margin-bottom:6px">sealed game · replayed from the contract</div><div id="lines"></div><div class="stamp" id="st1">SEALED</div><div class="stamp v" id="st2" style="right:122px">VERIFIED</div></div></div>
   </section>
   <div class="ticker"><div id="tk"></div></div>
 
