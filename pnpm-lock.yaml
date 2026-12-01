@@ -14,6 +14,9 @@ importers:
       '@qorechain/evm':
         specifier: ^0.13.0
         version: 0.13.0(viem@2.58.8(typescript@5.9.3)(zod@3.25.76))
+      '@qorechain/qorex-types':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@qorechain/sdk':
         specifier: ^0.13.0
         version: 0.13.0(viem@2.58.8(typescript@5.9.3)(zod@3.25.76))
@@ -605,6 +608,10 @@ packages:
   '@qorechain/pqc@0.2.3':
     resolution: {integrity: sha512-YLzcfwkeq9mCyTcFf/BQFB7dsNIkyFcUluByp1zrJ7SRAkPj8cwPmv7jtw5Xeh7K80FgwzlvtBeZb/dzzknWZA==}
     engines: {node: '>=18'}
+
+  '@qorechain/qorex-types@0.1.0':
+    resolution: {integrity: sha512-M3rzdQp9YfEPuQ2EnBtqjAxR61T4lPD0JrW35Hh7k6Ny4E0o3qITvGGN8ssHnBzPz0yq2vVY/BECpjaAvT5xWQ==}
+    engines: {node: '>=20'}
 
   '@qorechain/sdk@0.13.0':
     resolution: {integrity: sha512-+I/wj09tnvkPf3gXtVpqWxdCxPdurqy1PyrHj4BM5PtD8LAD4tqX5zxK/8dp/yPIcSnOUH3SDr+dz8NShkQfkA==}
@@ -2410,6 +2417,8 @@ snapshots:
     dependencies:
       '@noble/hashes': 2.4.0
       '@noble/post-quantum': 0.7.1
+
+  '@qorechain/qorex-types@0.1.0': {}
 
   '@qorechain/sdk@0.13.0(viem@2.58.8(typescript@5.9.3)(zod@3.25.76))':
     dependencies:

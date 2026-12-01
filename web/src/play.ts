@@ -1,5 +1,6 @@
 import { Chess, type Square } from "chess.js";
 import { keccak256, toBytes, type Hex } from "viem";
+import { connectQorex, qorex } from "./qorex";
 import { PIECES, botMove, chainOf, packMove, short, CONTRACT } from "./core";
 
 const PREVIEW_PLAYER = "0x0000000000000000000000000000000000000000" as Hex;
@@ -27,6 +28,7 @@ export function playView(root: HTMLElement) {
   const packed: number[] = [];
   let gameId = keccak256(toBytes(`preview:${Date.now()}:${Math.random()}`)) as Hex;
   let busy = false;
+  const player = () => (qorex.evm ?? PREVIEW_PLAYER) as Hex;
 
   root.innerHTML = `
   <div class="row">
@@ -35,6 +37,9 @@ export function playView(root: HTMLElement) {
         <p style="margin:8px 0 0"><button id="new" class="sec">New game</button></p></div>
     </div>
     <div style="flex:1;min-width:280px">
+      <div class="card" style="margin-bottom:14px"><h3>QoreX wallet</h3>
+        <p class="mut" style="margin-top:0">Connect QoreX to play as your own account. Read-only: the site only reads your address and never asks QoreX to sign.</p>
+        <p style="margin:0"><button id="qx" class="sec">Connect QoreX</button></p><p id="qxs" class="mono" style="margin:10px 0 0"></p></div>
       <div class="card"><h3>Hash chain, move by move</h3>
         <p class="mut" style="margin-top:0">Every ply extends <code>keccak256(prev ‖ move ‖ ply)</code>. Seal the final head on QoreChain and any edit to any move changes it.</p>
         <div id="chain" class="chain"></div></div>
@@ -63,7 +68,7 @@ export function playView(root: HTMLElement) {
       d.ondrop = (e) => { e.preventDefault(); const from = e.dataTransfer?.getData("text/plain") as Square; if (from) { sel = from; click(name); } };
       b.appendChild(d);
     }
-    const ch = chainOf(gameId, PREVIEW_PLAYER, packed);
+    const ch = chainOf(gameId, player(), packed);
     $("chain").innerHTML = `<div class="mut">genesis ${short(ch[0], 10)}</div>` + chess.history().map((s, i) => `<div>${i + 1}. ${s} → ${short(ch[i + 1], 10)}</div>`).join("");
     $("chain").scrollTop = 1e6;
     const st = $("status");
@@ -102,13 +107,19 @@ export function playView(root: HTMLElement) {
 
   function showSeal() {
     const result = chess.isCheckmate() ? (chess.turn() === "w" ? "Loss" : "Win") : "Draw";
-    const head = chainOf(gameId, PREVIEW_PLAYER, packed).at(-1)!;
+    const head = chainOf(gameId, player(), packed).at(-1)!;
     $("seal").innerHTML = `
       <p>Result: <b>${result}</b> in ${packed.length} plies. Preview head <code>${short(head, 12)}</code>.</p>
       <p>Sealing sends <code>openGame</code> + <code>closeGame</code> to <code>${short(CONTRACT, 6)}</code> from your account, then a <b>hybrid-signed</b> (secp256k1 + ML-DSA-87) anchor transaction with memo <code>SG1:&lt;gameId&gt;:&lt;head&gt;</code>. Signing needs your key, so the repo's <code>pnpm seal</code> does it from your machine. Meanwhile, see three games already sealed and anchored on testnet:</p>
       <p><a href="#/verify">Open the Verify page</a></p>`;
   }
 
+  $("qx").onclick = async () => {
+    const s = $("qxs"); s.textContent = "connecting…";
+    try { const a = await connectQorex(); s.textContent = `connected: ${a}`; s.className = "mono ok"; $("qx").textContent = "Connected"; draw(); }
+    catch (e: any) { s.textContent = String(e?.message ?? e); s.className = "mono bad"; }
+  };
+  if (qorex.evm || qorex.native) { $("qxs").textContent = `connected: ${qorex.native ?? qorex.evm}`; $("qxs").className = "mono ok"; $("qx").textContent = "Connected"; }
   $("new").onclick = () => { playView(root); };
   draw();
 }

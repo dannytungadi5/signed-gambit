@@ -52,3 +52,7 @@ MIT. See `LICENSE`. Template parts keep their original Apache-2.0 terms.
 ## AI usage
 
 See [AI_USAGE.md](AI_USAGE.md).
+
+## QoreX
+
+The Play page has a read-only "Connect QoreX" button (`@qorechain/qorex-types`: EIP-6963 discovery, `eth_requestAccounts`, native `enable`/`getKey`). It reads your address and uses it as the player in the preview hash chain. It never asks the wallet to sign; sealing still runs from the CLI.
