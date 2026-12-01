@@ -2,6 +2,8 @@
 
 Chess games you can still verify after Q-Day. Built for QoreChain **Build Before Q-Day** (Quantum Pass track).
 
+**Live demo:** https://dannytungadi5.github.io/signed-gambit/ · **Contract:** `0x37BB3DC090643884A5807202c1Ba008917DF5Dd8` on QoreChain testnet.
+
 A game is played against a bot. When it ends, its full move list is sealed on QoreChain testnet:
 
 1. `openGame` and `closeGame` go to the **SignedGambit** contract. The contract recomputes a keccak hash chain over the moves on chain, so the stored head always matches the move list.
@@ -39,11 +41,16 @@ pnpm web:build
 Moves are packed as `from | to << 6 | promo << 12` (a1 = 0 ... h8 = 63; promo 1 n, 2 b, 3 r, 4 q).
 `genesis = keccak256("SignedGambit/v1", gameId, player)`, `link = keccak256(prev, move, ply)`.
 
+## QoreX
+
+The Play page has a read-only "Connect QoreX" button (`@qorechain/qorex-types`: EIP-6963 discovery, `eth_requestAccounts`, native `enable`/`getKey`). It reads your address and uses it as the player in the preview hash chain. It never asks the wallet to sign; sealing still runs from the CLI.
+
 ## Kits used
 
 - **create-qorechain-dapp** (Hardhat template, `workshop-1/01-qday-counter` of [build-before-qday](https://github.com/qorechain/build-before-qday), Apache-2.0): project scaffold, `scripts/window.ts`, Hardhat config.
 - **@qorechain/sdk**: hybrid native signing (`EthNativeSigner`), PQC key registration and status.
-- **QoreSign / QoreX**: the registered account and ML-DSA-87 key used for the project.
+- **@qorechain/qorex-types**: read-only QoreX wallet detection and connect on the Play page (see below).
+- The registered QoreX testnet account and its ML-DSA-87 key sign the anchors (through `@qorechain/sdk`, not through the QoreSign library).
 
 ## License
 
@@ -52,7 +59,3 @@ MIT. See `LICENSE`. Template parts keep their original Apache-2.0 terms.
 ## AI usage
 
 See [AI_USAGE.md](AI_USAGE.md).
-
-## QoreX
-
-The Play page has a read-only "Connect QoreX" button (`@qorechain/qorex-types`: EIP-6963 discovery, `eth_requestAccounts`, native `enable`/`getKey`). It reads your address and uses it as the player in the preview hash chain. It never asks the wallet to sign; sealing still runs from the CLI.
