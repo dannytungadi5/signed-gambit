@@ -78,3 +78,16 @@ pre{background:#fff9;border:2px solid var(--ink);border-radius:8px;padding:10px;
 @media(max-width:820px){.hero,.twocol{grid-template-columns:1fr}.steps3,.grid3{grid-template-columns:1fr}header{padding:12px 14px}.tl{grid-template-columns:44px 56px 1fr}}
 @media(max-width:560px){.board{grid-template-columns:repeat(8,40px);grid-template-rows:repeat(8,40px)}.sq{font-size:28px}nav a{padding:6px 8px;font-size:14px}.brand{font-size:18px}.tag{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.ico *{stroke-dashoffset:0}}
+
+/* mobile overflow fixes */
+html,body{overflow-x:hidden}
+.hero>*,.twocol>*,.hboard,.scoresheet,.tchain,.card,.qerr{min-width:0;max-width:100%}
+.tl .h,.ln span,.mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.qerr{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .tl .h{display:none}
+  .tl{grid-template-columns:auto 1fr}
+  header nav,nav{flex-wrap:nowrap;gap:4px}
+  nav a{padding:6px 8px;font-size:14px;white-space:nowrap}
+  .brand .tag,.badge{display:none}
+}
