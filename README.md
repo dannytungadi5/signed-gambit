@@ -48,3 +48,7 @@ Moves are packed as `from | to << 6 | promo << 12` (a1 = 0 ... h8 = 63; promo 1 
 ## License
 
 MIT. See `LICENSE`. Template parts keep their original Apache-2.0 terms.
+
+## AI usage
+
+See [AI_USAGE.md](AI_USAGE.md).
