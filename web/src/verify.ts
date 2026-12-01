@@ -144,10 +144,10 @@ async function proofCard(rec: Rec): Promise<void> {
   const when = rec.sealedAt ? new Date(rec.sealedAt) : new Date((rec.closedAt ?? 0) * 1000);
   x.fillText(`${rec.plies} plies · sealed ${when.toISOString().replace("T", " ").slice(0, 16)} UTC`, rx, 225);
   x.font = "16px ui-monospace, monospace"; x.fillStyle = "#8b94a7";
-  x.fillText(`head     ${rec.head}`, rx, 280);
-  x.fillText(`gameId   ${rec.gameId}`, rx, 305);
-  x.fillText(`contract ${CONTRACT}`, rx, 330);
-  x.fillText(`player   ${rec.player}`, rx, 355);
+  x.fillText(`head     ${short(rec.head, 10)}`, rx, 280);
+  x.fillText(`gameId   ${short(rec.gameId, 10)}`, rx, 305);
+  x.fillText(`contract ${short(CONTRACT, 8)}`, rx, 330);
+  x.fillText(`player   ${short(rec.player, 8)}`, rx, 355);
   // QR
   const url = `${location.origin}${location.pathname}#/verify/${rec.gameId}`;
   const qc = document.createElement("canvas");
@@ -156,7 +156,7 @@ async function proofCard(rec: Rec): Promise<void> {
   x.font = "14px system-ui"; x.fillStyle = "#8b94a7"; x.fillText("scan to verify", 995, 365);
   x.font = "500 20px system-ui"; x.fillStyle = "#8b94a7";
   x.fillText("Hybrid-signed on QoreChain testnet · ML-DSA-87 (FIPS 204)", 40, 580);
-  x.fillStyle = "#7c9cff"; x.fillText(url, 40, 608);
+  x.fillStyle = "#7c9cff"; x.font = "15px ui-monospace, monospace"; x.fillText(`${location.host}${location.pathname}#/verify/${short(rec.gameId, 8)}`, 40, 608);
   cv.toBlob((b) => {
     if (!b) return;
     const url2 = URL.createObjectURL(b);
