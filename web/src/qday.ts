@@ -1,4 +1,4 @@
-import { CHAIN_ID, EXPLORER_TX, REST, RPC, short } from "./core";
+import { CHAIN_ID, explorerTx, REST, RPC, short } from "./core";
 
 type Victim = { address: string; mnemonic: string };
 
@@ -53,7 +53,7 @@ export async function qdayView(root: HTMLElement) {
           <p class="mut">No quantum computer can fix this: the chain also demands the ML-DSA-87 signature, which the attacker does not have.</p>`);
       } else {
         const h = res?.transactionHash;
-        card(err || !h ? `<h3 class="bad">✘ ${String(err?.message ?? "failed")}</h3>` : `<h3 class="ok">✔ Accepted</h3><p>Same account, hybrid-signed: <a target="_blank" href="${EXPLORER_TX}${h}">${short(h, 8)}</a> code ${res.code}</p>`);
+        card(err || !h ? `<h3 class="bad">✘ ${String(err?.message ?? "failed")}</h3>` : `<h3 class="ok">✔ Accepted</h3><p>Same account, hybrid-signed: <a target="_blank" href="${explorerTx(h)}">${short(h, 8)}</a> code ${res.code}</p>`);
       }
     } catch (e: any) {
       card(`<h3 class="bad">Error</h3><pre>${String(e?.message ?? e).replace(/</g, "&lt;")}</pre>`);

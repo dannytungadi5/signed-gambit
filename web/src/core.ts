@@ -6,13 +6,16 @@ export const REST = "https://api-testnet.qore.host";
 export const RPC = "https://rpc-testnet.qore.host";
 export const EVM = "https://evm-testnet.qore.host";
 export const CHAIN_ID = "qorechain-diana";
-export const EXPLORER_TX = "https://explore.qore.network/tx/";
+export const explorerTx = (h: string) => `https://explore.qore.network/tx/${h}?network=testnet`;
 
 const chain = defineChain({ id: 9800, name: "QoreChain Testnet", nativeCurrency: { name: "QOR", symbol: "QOR", decimals: 18 }, rpcUrls: { default: { http: [EVM] } } });
 export const publicClient = createPublicClient({ chain, transport: http() });
 export const gamesAbi = parseAbi([
   "function games(bytes32) view returns (address player, uint64 openedAt, uint64 closedAt, uint16 plies, uint8 result, bytes32 head)",
+  "function totalGames() view returns (uint256)",
+  "function totalClosed() view returns (uint256)",
 ]);
+export const gameClosedEvent = parseAbi(["event GameClosed(bytes32 indexed gameId, address indexed player, uint8 result, uint16 plies, bytes32 head, uint16[] moves)"])[0];
 
 export const RESULTS = ["None", "Win", "Loss", "Draw"] as const;
 const PROMO: Record<string, number> = { n: 1, b: 2, r: 3, q: 4 };

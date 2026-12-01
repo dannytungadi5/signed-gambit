@@ -4,6 +4,20 @@ import { PIECES, botMove, chainOf, packMove, short, CONTRACT } from "./core";
 
 const PREVIEW_PLAYER = "0x0000000000000000000000000000000000000000" as Hex;
 
+function toast(msg: string) {
+  let t = document.getElementById("sg-toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "sg-toast";
+    t.style.cssText = "position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#ff5c6c;color:#fff;padding:8px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;z-index:50;pointer-events:none";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = "1";
+  clearTimeout((t as any)._h);
+  (t as any)._h = setTimeout(() => (t!.style.opacity = "0"), 1400);
+}
+
 export function playView(root: HTMLElement) {
   const chess = new Chess();
   let sel: Square | null = null;
@@ -67,6 +81,10 @@ export function playView(root: HTMLElement) {
         busy = !chess.isGameOver();
         draw();
         if (busy) setTimeout(() => { play(botMove(chess, 2)); busy = false; draw(); }, 250);
+        return;
+      }
+      if (!p || p.color !== "w") {
+        toast("Illegal move");
         return;
       }
     }
