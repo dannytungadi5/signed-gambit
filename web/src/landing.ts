@@ -35,7 +35,7 @@ export async function landingView(root: HTMLElement) {
   <section class="hero">
     <div>
       <div class="eyebrow">Build Before Q-Day · Quantum Pass</div>
-      <h1>One signed game. <em>No forged claim.</em></h1>
+      <h1>Sign it. Seal it. <em>Try to steal it.</em></h1>
       <p class="lead">Every chess game is hash-chained move by move and sealed on QoreChain testnet by a <b>hybrid-signed</b> transaction (secp256k1 + ML-DSA-87). Other entries prove a signature. This one lets you try to break it, live.</p>
       <div class="cta"><a class="btn" href="#/play">Play the bot</a><a class="btn danger" href="#/verify">Try to break a game</a><a class="btn sec" href="#/qday">Q-Day sim</a></div>
     </div>
@@ -90,7 +90,8 @@ export async function landingView(root: HTMLElement) {
       <li>Testnet only. The Q-Day account holds almost nothing and its key is public.</li>
     </ul>
     <div class="cta"><a class="btn" href="#/play">Play</a><a class="btn" href="#/verify" style="background:var(--lil);color:var(--ink)">Verify</a><a class="btn sec" href="https://github.com/dannytungadi5/signed-gambit" target="_blank">Source (MIT)</a></div>
-  </div></section>`;
+  </div></section>
+  <section class="closer"><h2>Every move signed.<br><em>Every forgery declined.</em></h2><div class="cta" style="justify-content:center"><a class="btn" href="#/verify">Try to break a game</a></div></section>`;
 
   // reveal / icon draw on scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.25 });

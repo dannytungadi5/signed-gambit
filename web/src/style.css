@@ -109,3 +109,6 @@ pre{background:var(--deep);border-radius:18px;padding:12px;overflow:auto;font:12
 .band.lil .bad{color:#6b1600;font-weight:700}
 .tl.broken{background:var(--acc);color:var(--ink)}.tl.broken span{color:#4a1d08}
 .stamp{bottom:auto;top:12px}
+.closer{text-align:center;padding:110px 24px 90px}
+.closer h2{font-size:clamp(30px,6vw,72px);line-height:1.05}
+.closer em{font-style:normal;color:var(--acc)}
