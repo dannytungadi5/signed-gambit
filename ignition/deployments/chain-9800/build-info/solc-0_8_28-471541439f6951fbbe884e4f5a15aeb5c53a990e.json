@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-471541439f6951fbbe884e4f5a15aeb5c53a990e",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.23.0"
+  },
+  "userSourceNameMap": {
+    "contracts/SignedGambit.sol": "project/contracts/SignedGambit.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/SignedGambit.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// @title SignedGambit\n/// @notice Registry for chess games whose move list is sealed as a hash chain.\n///         A game is opened and closed with transactions the player sends from\n///         an account with a registered ML-DSA-87 key (EVM window opened by a\n///         hybrid-signed native message). The contract recomputes the hash\n///         chain on chain, so a stored result always matches its move list.\n///         A second, hybrid-signed native transaction anchors the final head\n///         in its memo (see README: \"SG1:<gameId>:<head>\").\ncontract SignedGambit {\n    enum Result { None, Win, Loss, Draw } // from the human player's point of view\n\n    struct Game {\n        address player;\n        uint64 openedAt;\n        uint64 closedAt;\n        uint16 plies;\n        Result result;\n        bytes32 head;\n    }\n\n    mapping(bytes32 => Game) public games;\n    uint256 public totalGames;\n    uint256 public totalClosed;\n\n    event GameOpened(bytes32 indexed gameId, address indexed player, string opponent);\n    event GameClosed(bytes32 indexed gameId, address indexed player, Result result, uint16 plies, bytes32 head, uint16[] moves);\n\n    error AlreadyOpen();\n    error NotOpen();\n    error NotPlayer();\n    error NoMoves();\n    error BadResult();\n\n    /// @notice Hash chain genesis for a game.\n    function genesis(bytes32 gameId, address player) public pure returns (bytes32) {\n        return keccak256(abi.encodePacked(\"SignedGambit/v1\", gameId, player));\n    }\n\n    /// @notice One link of the chain. A move is packed as from | to << 6 | promo << 12 (squares 0..63, promo 0 none, 1 n, 2 b, 3 r, 4 q).\n    function link(bytes32 prev, uint16 move, uint16 ply) public pure returns (bytes32) {\n        return keccak256(abi.encodePacked(prev, move, ply));\n    }\n\n    /// @notice Head of the chain for a list of moves.\n    function headOf(bytes32 gameId, address player, uint16[] memory moves) public pure returns (bytes32 h) {\n        h = genesis(gameId, player);\n        for (uint16 i = 0; i < moves.length; i++) {\n            h = link(h, moves[i], i + 1);\n        }\n    }\n\n    function openGame(bytes32 gameId, string calldata opponent) external {\n        if (games[gameId].openedAt != 0) revert AlreadyOpen();\n        games[gameId] = Game(msg.sender, uint64(block.timestamp), 0, 0, Result.None, genesis(gameId, msg.sender));\n        totalGames += 1;\n        emit GameOpened(gameId, msg.sender, opponent);\n    }\n\n    function closeGame(bytes32 gameId, Result result, uint16[] calldata moves) external {\n        Game storage g = games[gameId];\n        if (g.openedAt == 0 || g.closedAt != 0) revert NotOpen();\n        if (g.player != msg.sender) revert NotPlayer();\n        if (moves.length == 0) revert NoMoves();\n        if (result == Result.None) revert BadResult();\n        bytes32 h = genesis(gameId, msg.sender);\n        for (uint16 i = 0; i < moves.length; i++) {\n            h = link(h, moves[i], i + 1);\n        }\n        g.head = h;\n        g.plies = uint16(moves.length);\n        g.result = result;\n        g.closedAt = uint64(block.timestamp);\n        totalClosed += 1;\n        emit GameClosed(gameId, msg.sender, result, g.plies, h, moves);\n    }\n}\n"
+      }
+    }
+  }
+}

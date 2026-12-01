@@ -1,0 +1,45 @@
+{
+  "name": "signed-gambit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chess games sealed on QoreChain with a hash chain and a hybrid-signed anchor.",
+  "scripts": {
+    "build": "hardhat build",
+    "test": "hardhat test",
+    "window": "tsx --env-file=.env scripts/window.ts",
+    "deploy:testnet": "hardhat ignition deploy ignition/modules/SignedGambit.ts --network qorechainTestnet",
+    "typecheck": "tsc --noEmit",
+    "seal": "tsx --env-file=.env scripts/seal.ts",
+    "web:dev": "vite web",
+    "web:build": "vite build web"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "^0.39.0",
+    "@qorechain/evm": "^0.13.0",
+    "@qorechain/sdk": "^0.13.0",
+    "chess.js": "^1.4.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.1.9",
+    "@nomicfoundation/hardhat-ignition-viem": "^3.1.6",
+    "@nomicfoundation/hardhat-keystore": "^3.1.2",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.12",
+    "@nomicfoundation/hardhat-node-test-runner": "^3.1.2",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@nomicfoundation/hardhat-verify": "^3.1.4",
+    "@nomicfoundation/hardhat-viem": "^3.1.0",
+    "@nomicfoundation/hardhat-viem-assertions": "^3.1.5",
+    "@nomicfoundation/ignition-core": "^3.1.11",
+    "@scure/bip32": "^2.4.0",
+    "@scure/bip39": "^2.4.0",
+    "@types/node": "^22.7.5",
+    "hardhat": "^3.21.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3",
+    "viem": "^2.47.6",
+    "vite": "^8.4.0",
+    "vite-plugin-node-polyfills": "^0.28.0"
+  },
+  "license": "MIT"
+}
