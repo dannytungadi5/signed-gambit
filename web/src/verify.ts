@@ -210,9 +210,9 @@ async function runVerify(out: HTMLElement, id: string) {
     const all = steps.every((s) => s.ok !== false);
     out.innerHTML = `
     ${tamper ? `<div class="card" style="border-color:var(--bad)"><h3 class="bad">Tampered view — local simulation, nothing was sent to any chain</h3><p class="mut">${tamper.note}</p></div>` : ""}
-    <div class="card"><div id="steps">${steps.map((s) => `<div class="step"><div class="i ${s.ok === null ? "mut" : s.ok ? "ok" : "bad"}">${s.ok === null ? "–" : s.ok ? "✔" : "✘"}</div><div><b>${s.title}</b><div class="mut mono">${s.detail}</div></div></div>`).join("")}</div></div>
+    <div class="card"><div id="steps">${steps.map((s) => `<div class="step"><div class="i ${s.ok === null ? "mut" : s.ok ? "ok" : "bad"}">${s.ok === null ? "–" : s.ok ? "✔" : "✘"}</div><div><b>${s.title}</b><div class="mut det">${s.detail}</div></div></div>`).join("")}</div></div>
     <div class="card" style="margin-top:14px"><h3 class="${all ? "ok" : "bad"}">${all ? (tamper ? "…wait, it still verifies? (bug — report it)" : "✔ Verified: this exact game, in this exact order, was sealed by a hybrid-signed transaction.") : tamper ? "✘ The edit broke the proof — exactly as designed" : "✘ Verification failed"}</h3>
-      <p class="mut mono">gameId ${rec.gameId}</p>
+      <p class="mut det">gameId ${rec.gameId}</p>
       <p>${tamper ? `<button id="reset">Reset to the sealed game</button>` : `<button id="tamper" class="danger">Tamper with this game</button>`} <button id="card" class="sec"${tamper ? " disabled title=\"Not available for a tampered view\"" : ""}>Download proof card</button></p></div>
     <div id="tamperui"></div><div id="cardpreview" style="margin-top:14px"></div>`;
     out.querySelector<HTMLButtonElement>("#card")!.onclick = () => proofCard(rec);
