@@ -190,7 +190,7 @@ export async function verifyView(root: HTMLElement, arg?: string) {
   if (hall.size) {
     const total = await publicClient.readContract({ address: CONTRACT, abi: gamesAbi, functionName: "totalClosed" }).catch(() => null);
     hallBox.innerHTML = `<p class="mut" style="margin-top:0">${total ?? hall.size} game(s) closed on <code>${short(CONTRACT, 6)}</code>, read live from contract events:</p>` +
-      [...hall.values()].sort((a, b) => (b.closedAt ?? 0) - (a.closedAt ?? 0)).map((h) => `<div class="step"><div style="flex:1"><span class="pill">${h.result}</span> ${h.plies} plies · ${new Date((h.closedAt ?? 0) * 1000).toISOString().slice(0, 10)} · <span class="mono">${short(h.gameId, 6)}</span></div><button class="sec" data-v="${h.gameId}">Verify</button></div>`).join("");
+      [...hall.values()].sort((a, b) => (b.closedAt ?? 0) - (a.closedAt ?? 0)).map((h) => `<div class="step"><div style="flex:1"><span class="pill">${h.result}</span> ${h.plies} plies · ${new Date((h.closedAt ?? 0) * 1000).toISOString().slice(0, 19).replace("T", " ") + " UTC"} · <span class="mono">${short(h.gameId, 6)}</span></div><button class="sec" data-v="${h.gameId}">Verify</button></div>`).join("");
     hallBox.querySelectorAll("button[data-v]").forEach((b) => (b as HTMLButtonElement).onclick = () => { sel.value = (b as HTMLElement).dataset.v!; run(); });
   } else if (!hallBox.textContent!.includes("failed")) hallBox.textContent = "no closed games on the contract yet";
   const run = () => runVerify(out, sel.value);
