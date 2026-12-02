@@ -44,6 +44,12 @@ export async function landingView(root: HTMLElement) {
   </section>
   <div class="ticker"><div id="tk"></div></div>
 
+  <section class="sec-l" id="watch" style="padding-top:56px">
+    <div class="eyebrow">80-second demo</div><h2 style="margin-top:14px">Watch it seal, verify, break and refuse.</h2>
+    <div style="position:relative;aspect-ratio:16/9;max-width:960px;border-radius:28px;overflow:hidden;background:#020d0a;margin-top:22px"><iframe src="https://www.youtube-nocookie.com/embed/ppp2peFRvFk" title="Signed Gambit demo" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="mut" style="margin-top:12px"><a href="https://youtu.be/ppp2peFRvFk" target="_blank" rel="noopener">Open on YouTube</a> (English voiceover and subtitles).</p>
+  </section>
+
   <section class="sec-l" id="how">
     <div class="eyebrow">How it works</div><h2 style="margin-top:14px;max-width:760px">A scoresheet nobody can lose, and nobody can rewrite.</h2>
     <div class="rail">

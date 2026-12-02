@@ -1,8 +1,8 @@
 # Signed Gambit
 
-Chess games you can still verify after Q-Day. Built for QoreChain **Build Before Q-Day** (Quantum Pass track).
+Chess games you can still verify after Q-Day. Built for QoreChain **Build Before Q-Day** (Quantum Pass · AI-Native).
 
-**Live demo:** https://dannytungadi5.github.io/signed-gambit/ · **Contract:** `0x37BB3DC090643884A5807202c1Ba008917DF5Dd8` on QoreChain testnet.
+**Demo video:** https://youtu.be/ppp2peFRvFk · **Live demo:** https://dannytungadi5.github.io/signed-gambit/ · **Contract:** `0x37BB3DC090643884A5807202c1Ba008917DF5Dd8` on QoreChain testnet.
 
 A game is played against a bot. When it ends, its full move list is sealed on QoreChain testnet:
 
