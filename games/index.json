@@ -1,0 +1,20 @@
+[
+ {
+  "gameId": "0x02a6cada48e4132efa013a68b2445f133dc6713aaba11727f4004485d55616cb",
+  "result": "Win",
+  "plies": 65,
+  "sealedAt": "2026-12-01T16:36:34.664Z"
+ },
+ {
+  "gameId": "0x412e586cbe87e288a0a25422722731a8afaab3040283f79dd5517f2b10a5945b",
+  "result": "Loss",
+  "plies": 116,
+  "sealedAt": "2026-12-01T16:36:01.393Z"
+ },
+ {
+  "gameId": "0x6346856a8ef29f176642037f13ae98979d68eb239adfe0ec60f9dce25d3143fa",
+  "result": "Draw",
+  "plies": 24,
+  "sealedAt": "2026-12-01T16:36:46.309Z"
+ }
+]
