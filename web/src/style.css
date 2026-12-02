@@ -113,3 +113,5 @@ pre{background:var(--deep);border-radius:18px;padding:12px;overflow:auto;font:12
 .closer h2{font-size:clamp(30px,6vw,72px);line-height:1.05}
 .closer em{font-style:normal;color:var(--acc)}
 .det{font-family:"DM Mono",monospace;font-size:12px;overflow-wrap:anywhere;word-break:normal}
+#watch{padding-bottom:0}#how{padding-top:72px}
+@media(max-width:860px){#watch{padding-top:30px!important}#watch h2{font-size:clamp(24px,7vw,32px)}#watch>div:nth-of-type(2){margin-top:16px!important;border-radius:20px!important}#watch p.mut{margin-top:8px!important;margin-bottom:0}#how{padding-top:34px}.ticker{padding:9px 0}}
