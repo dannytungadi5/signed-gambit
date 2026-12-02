@@ -1,5 +1,7 @@
 # Signed Gambit
 
+[![Built on QoreChain](https://build.qorechain.io/badge/signed-gambit.svg)](https://build.qorechain.io/p/signed-gambit)
+
 Chess games you can still verify after Q-Day. Built for QoreChain **Build Before Q-Day** (Quantum Pass · AI-Native).
 
 **Demo video:** https://youtu.be/ppp2peFRvFk · **Live demo:** https://dannytungadi5.github.io/signed-gambit/ · **Contract:** `0x37BB3DC090643884A5807202c1Ba008917DF5Dd8` on QoreChain testnet.

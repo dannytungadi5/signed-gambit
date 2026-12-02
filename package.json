@@ -37,6 +37,7 @@
     "@scure/bip32": "^2.4.0",
     "@scure/bip39": "^2.4.0",
     "@types/node": "^22.7.5",
+    "create-qorechain-dapp": "^0.14.0",
     "hardhat": "^3.21.1",
     "tsx": "^4.19.0",
     "typescript": "^5.6.3",

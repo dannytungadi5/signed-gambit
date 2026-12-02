@@ -69,6 +69,9 @@ importers:
       '@types/node':
         specifier: ^22.7.5
         version: 22.20.7
+      create-qorechain-dapp:
+        specifier: ^0.14.0
+        version: 0.14.0
       hardhat:
         specifier: ^3.21.1
         version: 3.23.0
@@ -107,6 +110,14 @@ packages:
 
   '@bufbuild/protobuf@2.17.0':
     resolution: {integrity: sha512-hcPkSz6D7MiTU/5VBBhK+kxaYDoOdQ6yJRFJ3kS8Nydp+VZXfg1vrpABKPNod8bXMufsVCmiUJVIKFzCzta4uw==}
+
+  '@clack/core@0.3.5':
+    resolution: {integrity: sha512-5cfhQNH+1VQ2xLQlmzXMqUoiaH0lRBq9/CLW9lTyMbuKLC3+xEK01tHVvyut++mLOn5urSHmkm6I0Lg9MaJSTQ==}
+
+  '@clack/prompts@0.7.0':
+    resolution: {integrity: sha512-0MhX9/B4iL6Re04jPrttDm+BsP8y6mS7byuv0BvXgdXhbV5PdlsHt55dvNsuBCPZ7xq1oTAOOuotR9NFbQyMSA==}
+    bundledDependencies:
+      - is-unicode-supported
 
   '@cosmjs/amino@0.38.1':
     resolution: {integrity: sha512-WaThDpq2JwUyKuazq08Xa+FHzQ3jh1HcYnGL4xsyfqFwOlAvnl0EDvSSz9WSwz1oopIxFE9Qtf3OUKOlxBZbYA==}
@@ -947,6 +958,11 @@ packages:
 
   create-hmac@1.1.7:
     resolution: {integrity: sha512-MJG9liiZ+ogc4TzUwuvbER1JRdgvUFSB5+VR/g5h82fGaIRWMWddtKBHi7/sVhfjQZ6SehlyhvQYrcYkaUIpLg==}
+
+  create-qorechain-dapp@0.14.0:
+    resolution: {integrity: sha512-W4Xb5fOUuAaXZh6um4pVuHvX4glou5/I95eiXV9dM0RpZCGQQakY8LbskF10XLmNcNtofUMjY6+gFfjuj4awwA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   create-require@1.1.1:
     resolution: {integrity: sha512-dcKFX3jn0MpIaXjisoRvexIJVEKzaq7z2rZKxf+MSr9TkdmHmsU4m2lcLojrj/FHl8mk5VxMmYA+ftRkP/3oKQ==}
@@ -1858,6 +1874,17 @@ snapshots:
 
   '@bufbuild/protobuf@2.17.0': {}
 
+  '@clack/core@0.3.5':
+    dependencies:
+      picocolors: 1.1.1
+      sisteransi: 1.0.5
+
+  '@clack/prompts@0.7.0':
+    dependencies:
+      '@clack/core': 0.3.5
+      picocolors: 1.1.1
+      sisteransi: 1.0.5
+
   '@cosmjs/amino@0.38.1':
     dependencies:
       '@cosmjs/crypto': 0.38.1
@@ -2744,6 +2771,11 @@ snapshots:
       ripemd160: 2.0.3
       safe-buffer: 5.2.1
       sha.js: 2.4.12
+
+  create-qorechain-dapp@0.14.0:
+    dependencies:
+      '@clack/prompts': 0.7.0
+      picocolors: 1.1.1
 
   create-require@1.1.1: {}
 
