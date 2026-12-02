@@ -97,7 +97,7 @@ export async function landingView(root: HTMLElement) {
     </ul>
     <div class="cta"><a class="btn" href="#/play">Play</a><a class="btn" href="#/verify" style="background:var(--lil);color:var(--ink)">Verify</a><a class="btn sec" href="https://github.com/dannytungadi5/signed-gambit" target="_blank">Source (MIT)</a></div>
   </div></section>
-  <section class="closer"><h2>Every move signed.<br><em>Every forgery declined.</em></h2><div class="cta" style="justify-content:center"><a class="btn" href="#/verify">Try to break a game</a></div></section>`;
+  <section class="closer"><h2>Every game sealed.<br><em>Every forgery declined.</em></h2><div class="cta" style="justify-content:center"><a class="btn" href="#/verify">Try to break a game</a></div></section>`;
 
   // reveal / icon draw on scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.25 });
